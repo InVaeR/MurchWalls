@@ -3,7 +3,7 @@
 ## Структура проекта
 
 ```text
-my-wallpapers/
+MurchWalls/
 ├─ docs/
 │  └─ doc.md
 ├─ images/                          скриншоты (опционально)

@@ -1,8 +1,8 @@
-# My Wallpapers
+# MurchWalls
 
-This service provides a collection of stunning wallpapers for your desktop and mobile devices. Browse through our gallery and find the perfect wallpaper that suits your style.
+Коллекция живых обоев для Lively Wallpaper. ASCII-арт, матрица, шейдеры.
 
-You can visit the service here: [My Wallpapers](https://invaer.github.io/my-wallpapers/)
+Галерея: [MurchWalls](https://invaer.github.io/MurchWalls/)
 
 <details>
   <summary>Список</summary>
