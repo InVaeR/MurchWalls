@@ -14,17 +14,28 @@
   },
   {
     "id": "ascii-perlin-crt",
-    "title": "ASCII-PERLIN-CRT",
-    "desc": "ASCII-шум Перлина с логотипом по центру с эффектом ИЛТ монитора",
-    "tags": [],
+    "title": "ASCII_PERLIN_CRT",
+    "desc": "ASCII-шум Перлина с VHS/CRT-шейдером и логотипом",
+    "tags": [
+      "ascii",
+      "perlin",
+      "crt",
+      "shader"
+    ],
+    "extension": "js",
     "hasPreview": true,
     "hasPoster": true
   },
   {
     "id": "ascii-perlin-geolines",
-    "title": "ASCII-PERLIN-GEOLINES",
-    "desc": "",
-    "tags": [],
+    "title": "ASCII_PERLIN_GEOLINES",
+    "desc": "ASCII-шум Перлина с геометрическими полосами и логотипом",
+    "tags": [
+      "ascii",
+      "perlin",
+      "geolines"
+    ],
+    "extension": "js",
     "hasPreview": true,
     "hasPoster": true
   },
@@ -39,38 +50,60 @@
       "noise"
     ],
     "extension": "js",
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   },
   {
     "id": "matrix-code",
-    "title": "MATRIX-CODE",
-    "desc": "",
-    "tags": [],
+    "title": "MATRIX_CODE",
+    "desc": "Падающий код (оптимизированная версия на типизированных массивах)",
+    "tags": [
+      "matrix",
+      "code",
+      "retro"
+    ],
+    "extension": "js",
     "hasPreview": true,
     "hasPoster": true
   },
   {
     "id": "matrix-rain",
-    "title": "MATRIX-RAIN",
-    "desc": "",
-    "tags": [],
+    "title": "MATRIX_RAIN",
+    "desc": "Классический дождь из матрицы с ведущими символами",
+    "tags": [
+      "matrix",
+      "rain",
+      "retro"
+    ],
+    "extension": "js",
     "hasPreview": true,
     "hasPoster": true
   },
   {
     "id": "matrix-rain-cn",
-    "title": "MATRIX-RAIN-CN",
-    "desc": "",
-    "tags": [],
+    "title": "MATRIX_RAIN_CN",
+    "desc": "Дождь из матрицы с китайскими иероглифами (hi-res)",
+    "tags": [
+      "matrix",
+      "rain",
+      "chinese",
+      "retro"
+    ],
+    "extension": "js",
     "hasPreview": true,
     "hasPoster": true
   },
   {
     "id": "universe-within",
-    "title": "UNIVERSE-WITHIN",
-    "desc": "",
-    "tags": [],
+    "title": "UNIVERSE_WITHIN",
+    "desc": "Пульсирующая сеть частиц (GLSL, по мотивам BigWings)",
+    "tags": [
+      "shader",
+      "webgl",
+      "particles"
+    ],
+    "extension": "js",
+    "warmup": 25,
     "hasPreview": true,
     "hasPoster": true
   }

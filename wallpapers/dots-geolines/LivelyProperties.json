@@ -1,0 +1,21 @@
+{
+  "cellSize": {
+    "type": "slider", "text": "Размер ячейки",
+    "min": 8, "max": 40, "step": 1, "value": 16
+  },
+  "maxCircleSize": {
+    "type": "slider", "text": "Размер точек",
+    "min": 4, "max": 30, "step": 1, "value": 12
+  },
+  "timeSpeed": {
+    "type": "slider", "text": "Скорость",
+    "min": 1, "max": 20, "step": 1, "value": 5
+  },
+  "numBands": {
+    "type": "slider", "text": "Число полос",
+    "min": 1, "max": 12, "step": 1, "value": 5
+  },
+  "bgColor":     { "type": "color", "text": "Фон",          "value": "#0a140a" },
+  "darkColor":   { "type": "color", "text": "Тёмный цвет",  "value": "#14501e" },
+  "brightColor": { "type": "color", "text": "Яркий цвет",   "value": "#78ff78" }
+}

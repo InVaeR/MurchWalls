@@ -1,0 +1,7 @@
+{
+    "title": "UNIVERSE_WITHIN",
+    "desc": "Пульсирующая сеть частиц (GLSL, по мотивам BigWings)",
+    "tags": ["shader", "webgl", "particles"],
+    "extension": "js",
+    "warmup": 25
+}

@@ -122,6 +122,12 @@
         <script>
             const GITHUB_PAGES_BASE = "https://invaer.github.io/MurchWalls";
 
+            function esc(s) {
+                const d = document.createElement("div");
+                d.textContent = s ?? "";
+                return d.innerHTML;
+            }
+
             function getDisplayDesc(desc) {
                 return desc && desc.trim() !== "" ? desc : "Нет описания";
             }
@@ -164,22 +170,23 @@
           <div class="card-border">
             <div class="card-header">
               <span class="green">[${(index + 1).toString().padStart(2, "0")}]</span>
-              <span class="bright">${w.title}</span>
-              <span class="dim">.${w.extension || "exe"}</span>
+              <span class="bright">${esc(w.title)}</span>
+              <span class="dim">.${esc(w.extension || "exe")}</span>
             </div>
             <div class="card-preview">
               ${previewMarkup(w)}
               <div class="card-scanline"></div>
             </div>
             <div class="card-footer">
-              <p class="dim">&gt; ${getDisplayDesc(w.desc)}</p>
+              <p class="dim">&gt; ${esc(getDisplayDesc(w.desc))}</p>
               <div class="tags">
-                ${(w.tags || []).map((t) => `<span class="tag">#${t}</span>`).join(" ")}
+                ${(w.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join(" ")}
               </div>
               <p class="run-hint">[ENTER] → Установить</p>
             </div>
           </div>`;
                     card.addEventListener("click", () => openModal(w));
+                    card.style.animationDelay = `${index * 0.05}s`;
 
                     // Видео играет только при наведении — экономим ресурсы
                     const video = card.querySelector("video");
@@ -194,6 +201,19 @@
                     }
                     gallery.appendChild(card);
                 });
+
+                // Автоплей на тач-устройствах (hover не работает)
+                const isTouch = window.matchMedia("(hover: none)").matches;
+                if (isTouch) {
+                    const io = new IntersectionObserver((entries) => {
+                        for (const e of entries) {
+                            const v = e.target;
+                            if (e.isIntersecting) v.play().catch(() => {});
+                            else { v.pause(); v.currentTime = 0; }
+                        }
+                    }, { threshold: 0.4 });
+                    document.querySelectorAll(".card video").forEach(v => io.observe(v));
+                }
             }
 
             init();

@@ -60,10 +60,8 @@ async def capture_frames(
     try:
         async with async_playwright() as pw:
             browser = await pw.chromium.launch(args=[
-                "--use-angle=swiftshader",
-                "--enable-unsafe-swiftshader",
+                "--use-gl=angle",
                 "--enable-webgl",
-                "--disable-frame-rate-limit",
             ])
             try:
                 page = await browser.new_page(

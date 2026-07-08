@@ -317,8 +317,11 @@ function renderASCII() {
       if (val > 1) val = 1;
 
       const v = val * COLOR_BOOST;
-      buf.fill(v * COLOR_R, v * COLOR_G, v * COLOR_B);
-      buf.text(charmap(val), x, y);
+      const ch = charmap(val);
+      if (ch !== ' ') {
+        buf.fill(v * COLOR_R, v * COLOR_G, v * COLOR_B);
+        buf.text(ch, x, y);
+      }
     }
   }
 }
@@ -358,3 +361,5 @@ function windowResized() {
   recalcGrid();
   recalcImageLayout();
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

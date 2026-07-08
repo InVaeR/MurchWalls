@@ -45,3 +45,5 @@ function draw() {
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

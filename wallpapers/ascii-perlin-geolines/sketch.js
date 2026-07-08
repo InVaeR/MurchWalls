@@ -188,8 +188,11 @@ function draw() {
       // Цвет (инлайн вместо вызова colormap)
       const v = val * COLOR_BOOST;
       // v уже в [0,1] после constrain выше, COLOR_BOOST=1
-      fill(v * COLOR_R, v * COLOR_G, v * COLOR_B);
-      text(charmap(val), x, y);
+      const ch = charmap(val);
+      if (ch !== ' ') {
+        fill(v * COLOR_R, v * COLOR_G, v * COLOR_B);
+        text(ch, x, y);
+      }
     }
   }
 }
@@ -200,3 +203,5 @@ function windowResized() {
   recalcGrid();
   recalcImageLayout();
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

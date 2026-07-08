@@ -1,0 +1,6 @@
+{
+    "title": "MATRIX_CODE",
+    "desc": "Падающий код (оптимизированная версия на типизированных массивах)",
+    "tags": ["matrix", "code", "retro"],
+    "extension": "js"
+}

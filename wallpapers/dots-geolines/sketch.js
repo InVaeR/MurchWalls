@@ -91,6 +91,7 @@ function draw() {
 
 function windowResized() {
 	resizeCanvas(windowWidth, windowHeight);
+	buffer.remove();
 	buffer = createGraphics(width, height);
 	buffer.pixelDensity(1);
 	buffer.noStroke();
@@ -146,3 +147,5 @@ function hexToRgb(hex) {
 	let b = parseInt(hex.substring(4, 6), 16);
 	return [r, g, b];
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

@@ -1,0 +1,6 @@
+{
+    "title": "ASCII_PERLIN_GEOLINES",
+    "desc": "ASCII-шум Перлина с геометрическими полосами и логотипом",
+    "tags": ["ascii", "perlin", "geolines"],
+    "extension": "js"
+}

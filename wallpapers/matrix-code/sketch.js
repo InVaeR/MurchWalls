@@ -146,3 +146,5 @@ function windowResized() {
   cols = Math.floor(width / CELL_SIZE);
   rows = Math.floor(height / CELL_SIZE);
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

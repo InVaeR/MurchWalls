@@ -84,3 +84,5 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
   initializeRainDrops();
 }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) noLoop(); else loop(); });

@@ -8,6 +8,7 @@
 """
 import argparse
 import asyncio
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -17,6 +18,14 @@ from capture import capture_frames, list_wallpapers, WALLPAPERS_DIR
 
 RENDER_W, RENDER_H = 1280, 720
 PREVIEW_H = 360
+
+
+def get_warmup(wid: str, default: float) -> float:
+    meta_file = WALLPAPERS_DIR / wid / "meta.json"
+    if meta_file.exists():
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        return float(meta.get("warmup", default))
+    return default
 
 
 async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: float):
@@ -64,7 +73,7 @@ async def main():
         ap.error("укажите id обоев или --all")
 
     for wid in targets:
-        await make_preview(wid, args.duration, args.fps, args.warmup)
+        await make_preview(wid, args.duration, args.fps, get_warmup(wid, args.warmup))
     build()
 
 
