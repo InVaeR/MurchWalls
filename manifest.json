@@ -15,16 +15,30 @@
   {
     "id": "ascii-perlin-crt",
     "title": "ASCII-PERLIN-CRT",
-    "desc": "",
+    "desc": "ASCII-шум Перлина с логотипом по центру с эффектом ИЛТ монитора",
     "tags": [],
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   },
   {
     "id": "ascii-perlin-geolines",
     "title": "ASCII-PERLIN-GEOLINES",
     "desc": "",
     "tags": [],
+    "hasPreview": true,
+    "hasPoster": true
+  },
+  {
+    "id": "dots-geolines",
+    "title": "DOTS-GEOLINES",
+    "desc": "Точечная анимация на шуме Перлина с полосовым выделением",
+    "tags": [
+      "dots",
+      "perlin",
+      "geolines",
+      "noise"
+    ],
+    "extension": "js",
     "hasPreview": false,
     "hasPoster": false
   },
@@ -33,31 +47,31 @@
     "title": "MATRIX-CODE",
     "desc": "",
     "tags": [],
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   },
   {
     "id": "matrix-rain",
     "title": "MATRIX-RAIN",
     "desc": "",
     "tags": [],
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   },
   {
     "id": "matrix-rain-cn",
     "title": "MATRIX-RAIN-CN",
     "desc": "",
     "tags": [],
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   },
   {
     "id": "universe-within",
     "title": "UNIVERSE-WITHIN",
     "desc": "",
     "tags": [],
-    "hasPreview": false,
-    "hasPoster": false
+    "hasPreview": true,
+    "hasPoster": true
   }
 ]

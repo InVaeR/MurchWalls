@@ -64,7 +64,6 @@ varying vec2 vTexCoord;
 
 void main() {
   vTexCoord = aTexCoord;
-  vTexCoord.y = 1.0 - vTexCoord.y;
   vec4 pos = uProjectionMatrix * uModelViewMatrix * vec4(aPosition, 1.0);
   gl_Position = pos;
 }

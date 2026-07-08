@@ -1,0 +1,6 @@
+{
+    "title": "DOTS-GEOLINES",
+    "desc": "Точечная анимация на шуме Перлина с полосовым выделением",
+    "tags": ["dots", "perlin", "geolines", "noise"],
+    "extension": "js"
+}

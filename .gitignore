@@ -1,2 +1,4 @@
 .repomix/
 .vscode/
+__pycache__/
+images/
