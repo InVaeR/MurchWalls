@@ -1,8 +1,8 @@
 class Character {
-  constructor(x, y, speed, changeProbability, brightness, isLeading) {
+  constructor(x, y, speedPxPerSec, changeProbability, brightness, isLeading) {
     this.x = x;
     this.y = y;
-    this.speed = speed;
+    this.speed = speedPxPerSec;
     this.changeProbability = changeProbability;
     this.char = this.getRandomMatrixChar();
     this.brightness = brightness;
@@ -14,10 +14,10 @@ class Character {
     return matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
   }
 
-  update() {
-    this.y += this.speed;
+  update(dt) {
+    this.y += this.speed * dt;
 
-    if (Math.random() < this.changeProbability) {
+    if (Math.random() < this.changeProbability * dt * 60) {
       this.char = this.getRandomMatrixChar();
     }
   }

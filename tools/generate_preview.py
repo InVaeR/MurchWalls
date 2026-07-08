@@ -1,6 +1,6 @@
 """Генерирует лёгкое превью-видео для галереи.
 
-Рендер в 1920x1080 -> downscale в 480p webm + poster.jpg (первый кадр).
+Рендер в 1280x720 -> downscale в 360p webm + poster.jpg (первый кадр).
 
 Примеры:
     python tools/generate_preview.py matrix-rain
@@ -12,42 +12,42 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from build_index import build
 from capture import capture_frames, list_wallpapers, WALLPAPERS_DIR
 
-RENDER_W, RENDER_H = 1920, 1080   # честный рендер
-PREVIEW_H = 480                   # высота превью (ширина по соотношению)
+RENDER_W, RENDER_H = 1280, 720
+PREVIEW_H = 360
 
 
 async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: float):
     folder = WALLPAPERS_DIR / wallpaper_id
     n_frames = int(duration * fps)
 
-    frames = await capture_frames(
+    frames, real_fps = await capture_frames(
         wallpaper_id, RENDER_W, RENDER_H,
         warmup=warmup, n_frames=n_frames, fps=fps,
     )
     frames_dir = folder / ".frames"
 
-    # poster из первого кадра
     poster = folder / "poster.jpg"
     subprocess.run([
         "ffmpeg", "-y", "-i", str(frames[0]),
         "-vf", f"scale=-2:{PREVIEW_H}", "-q:v", "3", str(poster),
     ], check=True)
 
-    # webm из всех кадров с downscale
     preview = folder / "preview.webm"
     subprocess.run([
-        "ffmpeg", "-y", "-framerate", str(fps),
+        "ffmpeg", "-y",
+        "-framerate", f"{real_fps:.4f}",
         "-i", str(frames_dir / "frame_%04d.png"),
         "-vf", f"scale=-2:{PREVIEW_H}",
-        "-r", str(fps),
-        "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34",
+        "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36",
         "-pix_fmt", "yuv420p", "-an", str(preview),
     ], check=True)
 
-    shutil.rmtree(frames_dir)
-    print(f"[OK] {preview.name} + {poster.name} для {wallpaper_id}")
+    shutil.rmtree(frames_dir, ignore_errors=True)
+    print(f"[OK] {preview.name} + {poster.name} для {wallpaper_id} "
+          f"(захват {real_fps:.1f} fps)")
 
 
 async def main():
@@ -65,6 +65,7 @@ async def main():
 
     for wid in targets:
         await make_preview(wid, args.duration, args.fps, args.warmup)
+    build()
 
 
 if __name__ == "__main__":

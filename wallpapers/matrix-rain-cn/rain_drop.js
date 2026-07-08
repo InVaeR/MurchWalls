@@ -3,7 +3,7 @@ class RainDrop {
     this.characters = [];
     this.length = Math.random() * 15 + 8;
     const speedInPixelsPerSecond = Math.random() * (config.maxSpeed - config.minSpeed) + config.minSpeed;
-    this.speed = speedInPixelsPerSecond / config.frameRate; // пикселей за кадр
+    this.speed = speedInPixelsPerSecond; // px/сек
     this.changeProbability = Math.random() * 0.02 + 0.01;
     this.x = x;
     this.hasReplacement = false;
@@ -38,9 +38,9 @@ class RainDrop {
     }
   }
 
-  update() {
+  update(dt) {
     for (let character of this.characters)
-      character.update();
+      character.update(dt);
   }
 
   show() {

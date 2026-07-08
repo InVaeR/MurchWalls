@@ -44,7 +44,7 @@ function initializeRainDrops() {
 
 function draw() {
   background(10, 20, 10, 90);
-  let dt = deltaTime / 1000;
+  let dt = Math.min(deltaTime / 1000, 0.1);
 
   checkAndCreateNewRainDrops();
 

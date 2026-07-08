@@ -6,6 +6,7 @@
 """
 import argparse
 import asyncio
+import shutil
 from pathlib import Path
 
 from capture import capture_frames, list_wallpapers, WALLPAPERS_DIR
@@ -17,13 +18,12 @@ def parse_res(s: str) -> tuple[int, int]:
 
 
 async def make_image(wallpaper_id: str, width: int, height: int, warmup: float):
-    frames = await capture_frames(
+    frames, _ = await capture_frames(
         wallpaper_id, width, height, warmup=warmup, n_frames=1
     )
     out = WALLPAPERS_DIR / wallpaper_id / f"wallpaper_{width}x{height}.png"
     frames[0].replace(out)
-    # чистим временную папку
-    (WALLPAPERS_DIR / wallpaper_id / ".frames").rmdir()
+    shutil.rmtree(WALLPAPERS_DIR / wallpaper_id / ".frames", ignore_errors=True)
     print(f"[OK] {out.relative_to(WALLPAPERS_DIR.parent)}")
 
 
