@@ -143,8 +143,9 @@ function setup() {
 
 // --- Главный цикл ---
 function draw() {
+  const dt = Math.min(deltaTime / 1000, 0.1);
   background(BG_COLOR);
-  t += NOISE_SPEED;
+  t += NOISE_SPEED * 60 * dt;
 
   const invNoiseScale = 1 / NOISE_SCALE; // деление → умножение (быстрее в цикле)
   const hasImage = imgReady && brightnessCache !== null;

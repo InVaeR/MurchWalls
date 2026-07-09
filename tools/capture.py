@@ -1,9 +1,10 @@
-"""Общий модуль для захвата кадров из HTML-обоев через Playwright."""
-import asyncio
+"""Общий модуль для захвата кадров из HTML-обоев через Playwright.
+
+Захват идёт в ВИРТУАЛЬНОМ времени (page.clock) — плавность превью
+не зависит от скорости рендеринга страницы.
+"""
 import http.server
-import socket
 import socketserver
-import time
 from pathlib import Path
 from threading import Thread
 
@@ -44,55 +45,59 @@ async def capture_frames(
     n_frames: int = 1,
     fps: int = 30,
     out_dir: Path | None = None,
-) -> tuple[list[Path], float]:
-    """Сохраняет N кадров PNG. Возвращает (пути, реальный fps захвата)."""
+    img_format: str = "jpeg",
+) -> list[Path]:
+    """Сохраняет N кадров с шагом ровно 1/fps виртуального времени."""
     src = WALLPAPERS_DIR / wallpaper_id / "index.html"
     if not src.exists():
         raise FileNotFoundError(src)
 
+    ext = "jpg" if img_format == "jpeg" else "png"
     out_dir = out_dir or (WALLPAPERS_DIR / wallpaper_id / ".frames")
     out_dir.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
 
     port, httpd = _start_server()
-    real_fps = float(fps)
 
     try:
         async with async_playwright() as pw:
             browser = await pw.chromium.launch(args=[
-                "--use-gl=angle",
+                "--enable-unsafe-swiftshader",
                 "--enable-webgl",
             ])
             try:
                 page = await browser.new_page(
                     viewport={"width": width, "height": height}
                 )
+                await page.clock.install()
                 await page.goto(
                     f"http://127.0.0.1:{port}/wallpapers/{wallpaper_id}/index.html"
                 )
                 await page.evaluate("document.fonts.ready")
-                await page.wait_for_timeout(int(warmup * 1000))
 
-                interval = 1.0 / fps
-                start = time.monotonic()
+                gl = await page.evaluate("""() => {
+                    const gl = document.createElement('canvas').getContext('webgl');
+                    return gl ? gl.getParameter(gl.RENDERER) : 'NO WEBGL';
+                }""")
+                print(f"    [{wallpaper_id}] WebGL: {gl}")
 
+                await page.clock.fast_forward(int(warmup * 1000))
+                await page.clock.run_for(50)
+
+                step_ms = round(1000 / fps)
                 for i in range(n_frames):
-                    target = start + i * interval
-                    delay = target - time.monotonic()
-                    if n_frames > 1 and delay > 0:
-                        await page.wait_for_timeout(int(delay * 1000))
-
-                    frame_path = out_dir / f"frame_{i:04d}.png"
-                    await page.screenshot(path=str(frame_path))
+                    frame_path = out_dir / f"frame_{i:04d}.{ext}"
+                    kwargs = {"path": str(frame_path), "type": img_format}
+                    if img_format == "jpeg":
+                        kwargs["quality"] = 90
+                    await page.screenshot(**kwargs)
                     paths.append(frame_path)
-
-                elapsed = time.monotonic() - start
-                if n_frames > 1 and elapsed > 0:
-                    real_fps = (n_frames - 1) / elapsed
+                    if n_frames > 1:
+                        await page.clock.run_for(step_ms)
             finally:
                 await browser.close()
     finally:
         httpd.shutdown()
         httpd.server_close()
 
-    return paths, real_fps
+    return paths

@@ -3,9 +3,9 @@
 // ══════════════════════════════════════════
 
 const CELL_SIZE = 30;
-const SPAWN_RATE = 2;
-const FADE_SPEED = 3;
-const CHAR_CHANGE_RATE = 0.01;
+const SPAWN_RATE = 120;
+const FADE_SPEED = 180;
+const CHAR_CHANGE_RATE = 0.6;
 const MATRIX_CHARS = "0123456789abcdefghijklmnopqrstuvwxyz|:+*_=<>";
 
 let cols, rows;
@@ -15,6 +15,7 @@ let fontLoaded = false;
 // ── Пул символов: используем типизированные массивы ──
 const MAX_CHARS = 2000;
 let poolSize = 0;
+let spawnAccum = 0;
 
 // Массивы данных (Structure of Arrays — быстрее чем массив объектов)
 const posX = new Float32Array(MAX_CHARS);
@@ -54,7 +55,6 @@ function setup() {
   cols = Math.floor(width / CELL_SIZE);
   rows = Math.floor(height / CELL_SIZE);
 
-  frameRate(60);
   background(0);
 }
 
@@ -84,24 +84,24 @@ function spawnChar() {
 //  DRAW
 // ══════════════════════════════════════════
 function draw() {
+  const dt = Math.min(deltaTime / 1000, 0.1);
   background(5, 10, 5, 150);
 
-  // Спавн новых символов
-  for (let s = 0; s < SPAWN_RATE; s++) {
-    spawnChar();
-  }
+  // Спавн новых символов (per-second)
+  spawnAccum += SPAWN_RATE * dt;
+  while (spawnAccum >= 1) { spawnChar(); spawnAccum--; }
 
   let ctx = drawingContext;
   let writeIdx = 0;
 
   for (let i = 0; i < poolSize; i++) {
     // ── Обновление ──
-    if (Math.random() < CHAR_CHANGE_RATE) {
+    if (Math.random() < CHAR_CHANGE_RATE * dt) {
       chars[i] = randomChar();
     }
 
-    brightness[i] -= FADE_SPEED;
-    if (brightness[i] <= 0) continue; // пропускаем мёртвые
+    brightness[i] -= FADE_SPEED * dt;
+    if (brightness[i] <= 0) continue;
 
     let br = brightness[i];
     glowIntensity[i] = br * (20 / 255);

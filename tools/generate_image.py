@@ -18,8 +18,8 @@ def parse_res(s: str) -> tuple[int, int]:
 
 
 async def make_image(wallpaper_id: str, width: int, height: int, warmup: float):
-    frames, _ = await capture_frames(
-        wallpaper_id, width, height, warmup=warmup, n_frames=1
+    frames = await capture_frames(
+        wallpaper_id, width, height, warmup=warmup, n_frames=1, img_format="png",
     )
     out = WALLPAPERS_DIR / wallpaper_id / f"wallpaper_{width}x{height}.png"
     frames[0].replace(out)

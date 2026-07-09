@@ -1,4 +1,4 @@
-"""Генерирует лёгкое превью-видео для галереи.
+"""Генерирует лёгкое превью-видео для галереи (детерминированный захват).
 
 Рендер в 1280x720 -> downscale в 360p webm + poster.jpg (первый кадр).
 
@@ -32,9 +32,10 @@ async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: flo
     folder = WALLPAPERS_DIR / wallpaper_id
     n_frames = int(duration * fps)
 
-    frames, real_fps = await capture_frames(
+    frames = await capture_frames(
         wallpaper_id, RENDER_W, RENDER_H,
         warmup=warmup, n_frames=n_frames, fps=fps,
+        img_format="jpeg",
     )
     frames_dir = folder / ".frames"
 
@@ -48,7 +49,7 @@ async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: flo
     subprocess.run([
         "ffmpeg", "-y",
         "-framerate", str(fps),
-        "-i", str(frames_dir / "frame_%04d.png"),
+        "-i", str(frames_dir / "frame_%04d.jpg"),
         "-vf", f"scale=-2:{PREVIEW_H}",
         "-r", str(fps),
         "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36",
@@ -56,8 +57,7 @@ async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: flo
     ], check=True)
 
     shutil.rmtree(frames_dir, ignore_errors=True)
-    print(f"[OK] {preview.name} + {poster.name} для {wallpaper_id} "
-          f"(захват {real_fps:.1f} fps)")
+    print(f"[OK] {preview.name} + {poster.name} для {wallpaper_id}")
 
 
 async def main():
