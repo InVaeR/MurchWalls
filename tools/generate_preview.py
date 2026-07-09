@@ -47,9 +47,10 @@ async def make_preview(wallpaper_id: str, duration: float, fps: int, warmup: flo
     preview = folder / "preview.webm"
     subprocess.run([
         "ffmpeg", "-y",
-        "-framerate", f"{real_fps:.4f}",
+        "-framerate", str(fps),
         "-i", str(frames_dir / "frame_%04d.png"),
         "-vf", f"scale=-2:{PREVIEW_H}",
+        "-r", str(fps),
         "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36",
         "-pix_fmt", "yuv420p", "-an", str(preview),
     ], check=True)
